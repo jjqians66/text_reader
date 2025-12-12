@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read 4 Me - Settings</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙ Settings</h1>
+            <p class="subtitle">Configure your Read 4 Me extension</p>
+        </header>
+
+        <div class="content">
+            <!-- Voice Selection Section -->
+            <section class="settings-section">
+                <h2>Voice</h2>
+                <p class="description">
+                    Choose from your system's available text-to-speech voices
+                </p>
+                <div class="input-group">
+                    <label for="voiceSelect">Voice:</label>
+                    <select id="voiceSelect">
+                        <option value="">Default System Voice</option>
+                    </select>
+                </div>
+                <div class="help-text">
+                    Using browser's built-in Web Speech API - completely free, no API key required!
+                </div>
+            </section>
+
+            <!-- Default Speed Section -->
+            <section class="settings-section">
+                <h2>Default Speed</h2>
+                <p class="description">Default playback speed for text reading</p>
+                <div class="input-group">
+                    <label for="defaultSpeed">Speed: <span id="defaultSpeedValue">1.0x</span></label>
+                    <input
+                        type="range"
+                        id="defaultSpeed"
+                        min="0.25"
+                        max="4.0"
+                        step="0.25"
+                        value="1.0"
+                    >
+                    <div class="speed-labels">
+                        <span>0.25x (Very Slow)</span>
+                        <span>4.0x (Very Fast)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Auto-play Section -->
+            <section class="settings-section">
+                <h2>Auto-play</h2>
+                <p class="description">Automatically start reading when text is selected</p>
+                <div class="toggle-group">
+                    <label class="toggle">
+                        <input type="checkbox" id="autoPlay" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label">Enable auto-play</span>
+                </div>
+            </section>
+
+            <!-- Save Button -->
+            <div class="button-group">
+                <button id="saveBtn" class="btn btn-primary">💾 Save Settings</button>
+            </div>
+
+            <!-- Status Message -->
+            <div id="statusMessage" class="status-message"></div>
+
+            <!-- Usage Info -->
+            <section class="info-section">
+                <h3>📊 About Web Speech API</h3>
+                <div class="info-content">
+                    <p><strong>Completely Free:</strong> No API key, no usage limits, no cost!</p>
+                    <p><strong>Works Offline:</strong> Text-to-speech works without internet connection</p>
+                    <p><strong>Multi-language:</strong> Supports all voices installed on your system</p>
+                    <p><strong>Fast & Private:</strong> No data sent to external servers</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>
+
